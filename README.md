@@ -25,7 +25,7 @@
 
 **Inflect** — Market intelligence that thinks faster than the market moves. Research any Fortune 500 company in seconds — speak it, type it, trade it.
 
-> **Disclaimer:** Educational demo only. Not investment advice. We never output BUY/SELL or price targets.
+> **Disclaimer:** Educational demo only. Not investment advice. Never output BUY/SELL or price targets.
 
 ---
 
@@ -33,9 +33,9 @@
 
 Bloomberg Terminal costs $24,000 a year. TradingView assumes you already know what RSI means. ThinkorSwim was built for professionals, not students learning to trade.
 
-We built Inflect because financial research shouldn't require a finance degree or a six-figure budget. Every retail investor and finance student deserves the same depth of insight that institutional traders take for granted — delivered instantly, cited accurately, and explained clearly.
+Built Inflect because financial research shouldn't require a finance degree or a six-figure budget. Every retail investor and finance student deserves the same depth of insight that institutional traders take for granted — delivered instantly, cited accurately, and explained clearly.
 
-The name comes from the concept of an *inflection point* — the moment a trend changes direction. That's exactly what we're trying to help users find, before everyone else does.
+The name comes from the concept of an *inflection point* — the moment a trend changes direction.
 
 
 ---
@@ -79,16 +79,16 @@ Every single answer is citation-grounded. A Validator Agent blocks any response 
 
 ---
 
-## Challenges we ran into
+## Challenges
 
-- **Server-side market data** — `yfinance` from Cloud Run IPs was slow and often rate-limited; we moved hot paths to **Finnhub** and **batched Snowflake** closes for the ticker bar.
+- **Server-side market data** — `yfinance` from Cloud Run IPs was slow and often rate-limited; moved hot paths to **Finnhub** and **batched Snowflake** closes for the ticker bar.
 - **CORS & previews** — Lovable and other preview hosts need **regex `Access-Control-Allow-Origin`** patterns, not only a fixed allowlist.
 - **Intent without tickers** — queries like “Tesla price?” needed **company → symbol** resolution and heuristics so **price_check** didn’t fall through to generic research.
 - **Compliance tone** — thesis and answers must stay educational (no **BUY/SELL**), enforced in prompts, parsing, and UI copy.
 
 ---
 
-## Accomplishments we’re proud of
+## Accomplishments
 
 - A working **analyze** pipeline with retrieval, optional Wolfram enrichment, and **post-answer validation** metadata exposed to the client.
 - **Finnhub-first** quotes + **Snowflake** merge so the UI stays responsive on Cloud Run.
@@ -98,7 +98,7 @@ Every single answer is citation-grounded. A Validator Agent blocks any response 
 
 ---
 
-## What we learned
+## Learnings
 
 - **Latency** is a product feature: parallel Finnhub fetches and avoiding unnecessary Yahoo round-trips matter as much as model choice.
 - **RAG “faithfulness”** is harder than “retrieval hit rate” — validators and citation formatting catch drift early.
