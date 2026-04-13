@@ -1,8 +1,5 @@
 # INFLECT — Codebase Documentation
 
-## Last Updated: March 23, 2026
-
-## Team: Aman Kumar Sahu + 3 teammates
 
 ---
 
